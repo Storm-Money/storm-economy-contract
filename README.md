@@ -15,7 +15,7 @@ Storm Money is a 20-round personal-finance game about one idea: **buy things tha
 | **Network** | Stellar **testnet** only. Test tokens, no real money. |
 | **Live contract** | `CBO4POPU3FQXXYE353LKO6KNHT2QJRZGOFDTQEKELS3H2ZZBNEPF3SOE` ([Stellar Expert](https://stellar.expert/explorer/testnet/contract/CBO4POPU3FQXXYE353LKO6KNHT2QJRZGOFDTQEKELS3H2ZZBNEPF3SOE)) |
 | **Leaderboard API** | https://backend-production-fb315.up.railway.app ([`/stats`](https://backend-production-fb315.up.railway.app/stats)) |
-| **Play it** | Not hosted publicly yet. Run the web client locally ([storm-money-web#17](https://github.com/Storm-Money/storm-money-web/issues/17)) |
+| **Play it** | **https://storm-money.github.io/storm-money-web/** (GitHub Pages, deployed from `main` of storm-money-web) |
 | **Success metric** | **Completion rate**: games finished ÷ games joined. On 2026-12-06 it was 1 finished out of 8 started. |
 
 ## How the repositories fit together
@@ -23,7 +23,7 @@ Storm Money is a 20-round personal-finance game about one idea: **buy things tha
 | Repository | What it is | Runs on |
 |---|---|---|
 | [storm-economy-contract](https://github.com/Storm-Money/storm-economy-contract) | The game rules and every player's state, as a Soroban smart contract written in Rust. **The source of truth.** | Stellar testnet |
-| [storm-money-web](https://github.com/Storm-Money/storm-money-web) | The game client: a static page that creates a player key, signs transactions and calls the contract directly. | Any static host (none yet) |
+| [storm-money-web](https://github.com/Storm-Money/storm-money-web) | The game client: a static page that creates a player key, signs transactions and calls the contract directly. | GitHub Pages |
 | [storm-money-backend](https://github.com/Storm-Money/storm-money-backend) | An indexer plus a read-only API. It copies contract events into Postgres and serves the leaderboard and stats. | Railway (Node + Postgres) |
 
 ```mermaid
@@ -81,7 +81,6 @@ The cross-repo tracking issue is [storm-economy-contract#14](https://github.com/
 1. Redeploy the backend from `main`. The live API is behind ([backend#65](https://github.com/Storm-Money/storm-money-backend/issues/65)).
 2. Decide what happens to leaderboard history when the contract ID changes ([backend#67](https://github.com/Storm-Money/storm-money-backend/issues/67)).
 3. Point the backend, then the web client, at v3. Each round becomes one signed transaction ([web#16](https://github.com/Storm-Money/storm-money-web/issues/16)).
-4. Host the web client at a public URL and record it here ([web#17](https://github.com/Storm-Money/storm-money-web/issues/17)).
 
 **After that**
 - Read the rule numbers from `get_config` instead of hardcoding them in the client ([web#18](https://github.com/Storm-Money/storm-money-web/issues/18)).
@@ -92,7 +91,7 @@ The cross-repo tracking issue is [storm-economy-contract#14](https://github.com/
 **Open decisions**
 - Should the contract get an upgrade path, so a rule change stops leaving players behind on old contracts ([contract#16](https://github.com/Storm-Money/storm-economy-contract/issues/16))?
 
-**How we judge progress:** completion rate. If one-transaction rounds and a public URL don't raise it clearly above 1 in 8, the problem is the game, not the plumbing.
+**How we judge progress:** completion rate. The game is now public, so if one-transaction rounds don't raise it clearly above 1 in 8, the problem is the game, not the plumbing.
 
 ## Contract interface
 
